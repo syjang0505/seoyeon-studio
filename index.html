@@ -1008,22 +1008,24 @@ function renderAgentRow(d){
 }
 
 /* --- 평면도 인물 --- */
-function seatSVG(x,y,s,emoji,name,accent){
+function deskSVG(x,y,s,label){
   return `<g transform="translate(${x} ${y}) scale(${s})">
-    <rect x="-20" y="12" width="40" height="30" rx="12" fill="#f2dcec"/>
+    <rect x="-46" y="34" width="92" height="10" rx="5" fill="#fbe0ee"/>
+    <rect x="-46" y="34" width="92" height="4" rx="2" fill="#ffc9e0"/>
+    <rect x="-41" y="44" width="6" height="13" rx="2" fill="#f0c7db"/>
+    <rect x="35" y="44" width="6" height="13" rx="2" fill="#f0c7db"/>
+    <rect x="14" y="20" width="23" height="15" rx="2.5" fill="#fff" stroke="#efd6e5" stroke-width="1"/>
+    <rect x="17" y="23" width="17" height="9" rx="1.5" fill="#fff0f7"/>
+    <text x="-43" y="31" font-size="10">☕</text>
+    ${label ? `<text x="0" y="74" text-anchor="middle" font-size="9.5" fill="#9c8194">${esc(label)}</text>` : ''}
+  </g>`;
+}
+function personSVG(x,y,s,emoji,accent){
+  return `<g transform="translate(${x} ${y}) scale(${s})">
+    <rect x="-20" y="14" width="40" height="28" rx="12" fill="#f2dcec"/>
     <path d="M-26 34 q26 -40 52 0 z" fill="${accent}"/>
     <circle cx="0" cy="0" r="16" fill="#fffcfe" stroke="#f3d7e7" stroke-width="1.8"/>
     <text x="0" y="6" text-anchor="middle" font-size="17">${emoji}</text>
-    <g>
-      <rect x="-46" y="34" width="92" height="10" rx="5" fill="#fbe0ee"/>
-      <rect x="-46" y="34" width="92" height="4" rx="2" fill="#ffc9e0"/>
-      <rect x="-41" y="44" width="6" height="13" rx="2" fill="#f0c7db"/>
-      <rect x="35" y="44" width="6" height="13" rx="2" fill="#f0c7db"/>
-      <rect x="14" y="20" width="23" height="15" rx="2.5" fill="#fff" stroke="#efd6e5" stroke-width="1"/>
-      <rect x="17" y="23" width="17" height="9" rx="1.5" fill="#fff0f7"/>
-      <text x="-43" y="31" font-size="10">☕</text>
-    </g>
-    <text x="0" y="74" text-anchor="middle" font-size="9.5" fill="#9c8194">${esc(name)}</text>
   </g>`;
 }
 const ACCENT = { jarvis:'#ffd6e7', muse:'#e3d8ff', claude:'#d9e8ff', ceo:'#ffe0c9' };
@@ -1042,14 +1044,12 @@ function renderPlan(d){
     const seats = SEATS[dept] || [];
     const people = roomPeople(d, dept);
     if(!seats.length){ layer.innerHTML = ''; return; }
-    if(!people.length){
-      layer.innerHTML = `<text x="${seats[0].x}" y="${seats[0].y + 48}" text-anchor="middle" class="note">아직 빈 자리예요</text>`;
-      return;
-    }
-    layer.innerHTML = people.slice(0, seats.length).map((id,i) => {
-      const s = seats[i], r = roleOf(d,id);
+    layer.innerHTML = seats.map((s,i) => {
+      const id = people[i];
+      if(!id) return deskSVG(s.x, s.y, s.s || 1, '빈 자리');
+      const r = roleOf(d, id);
       const nm = id === 'ceo' ? '장서연 대표' : (dept === 'life' && id === 'jarvis' ? '자비스 · 겸임' : r.name);
-      return seatSVG(s.x, s.y, s.s || 1, r.emoji, nm, accentOf(id));
+      return personSVG(s.x, s.y, s.s || 1, r.emoji, accentOf(id)) + deskSVG(s.x, s.y, s.s || 1, nm);
     }).join('');
   });
 }
