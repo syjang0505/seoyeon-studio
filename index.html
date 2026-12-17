@@ -146,6 +146,7 @@ button{font:inherit;color:inherit}
 
 /* ---------- 평면도 탭 ---------- */
 .floor-grid{display:grid;grid-template-columns:1.42fr .9fr;gap:13px;align-items:start}
+.floor-grid > *{min-width:0}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:15px 16px 16px;box-shadow:var(--sh-sm)}
 .card-head{display:flex;align-items:baseline;gap:8px;justify-content:space-between;margin-bottom:10px}
 .card-head h2{font-size:15px;color:#5b4351}
@@ -370,9 +371,9 @@ label.fl{display:block;font-size:10.5px;color:#a58e9b;font-weight:700;margin-bot
   .chat-log{max-height:none;min-height:260px}
   .m-text{max-width:78vw}
   .plan{min-width:0;width:100%}
-  .plan .rtag text{font-size:16px}
-  .plan .pname{font-size:13px}
-  .plan .note{font-size:11px}
+  .plan .rtag text{font-size:15px}
+  .plan .pname{display:none}
+  .plan .note{font-size:9px}
   .plan .wallmark{display:none}
   .tip{font-size:10px}
   .form-grid{grid-template-columns:1fr}
@@ -513,7 +514,7 @@ label.fl{display:block;font-size:10.5px;color:#a58e9b;font-weight:700;margin-bot
               </g>
             </svg>
           </div>
-          <p class="tip">방을 누르면 부서 상세를 볼 수 있어요 · 모바일에서는 옆으로 넘겨 보세요 🌸</p>
+          <p class="tip">방을 누르면 부서 상세를 볼 수 있어요 🌸</p>
         </div>
 
         <div style="display:grid;gap:13px">
