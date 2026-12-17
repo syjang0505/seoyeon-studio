@@ -369,7 +369,11 @@ label.fl{display:block;font-size:10.5px;color:#a58e9b;font-weight:700;margin-bot
   .card{padding:13px 13px 14px}
   .chat-log{max-height:none;min-height:260px}
   .m-text{max-width:78vw}
-  .plan{min-width:470px}
+  .plan{min-width:0;width:100%}
+  .plan .rtag text{font-size:16px}
+  .plan .pname{font-size:13px}
+  .plan .note{font-size:11px}
+  .plan .wallmark{display:none}
   .tip{font-size:10px}
   .form-grid{grid-template-columns:1fr}
   .sheet{padding:17px;border-radius:20px}
@@ -822,7 +826,17 @@ function roleOf(d,id){
   if(id === 'ceo') return ROLE.ceo;
   return (d.roles && d.roles[id]) || ROLE[id] || { name:id, en:'AI', tag:'AI', emoji:'🧩', role:'새로 합류한 AI', dept:'meet' };
 }
-function agentIds(d){ return Object.keys(d.agents||{}); }
+function agentIds(d){
+  const order = ['jarvis','muse','claude'];
+  const ids = Object.keys(d.agents||{});
+  return ids.sort((a,b) => {
+    const ia = order.indexOf(a), ib = order.indexOf(b);
+    if(ia === -1 && ib === -1) return 0;
+    if(ia === -1) return 1;
+    if(ib === -1) return -1;
+    return ia - ib;
+  });
+}
 function deptsOf(d,id){ return (d.agents && d.agents[id]) ? [roleOf(d,id).dept || 'meet'] : []; }
 
 function hhmm(ts){ const d = new Date(ts); return isNaN(d) ? '' : d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false}); }
@@ -1026,7 +1040,7 @@ function deskSVG(x,y,s,label){
     <rect x="15" y="27" width="6" height="3" fill="#e9cfe0"/>
     <rect x="-26" y="32" width="17" height="8" rx="2" fill="#fff" stroke="#f2dbe8" stroke-width="1"/>
     <text x="-40" y="26" font-size="10">☕</text>
-    ${label ? `<text x="0" y="68" text-anchor="middle" font-size="9" fill="#9c8194">${esc(label)}</text>` : ''}
+    ${label ? `<text class="pname" x="0" y="68" text-anchor="middle" font-size="9" fill="#9c8194">${esc(label)}</text>` : ''}
   </g>`;
 }
 function personSVG(x,y,s,emoji,accent){
