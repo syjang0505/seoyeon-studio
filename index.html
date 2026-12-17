@@ -156,8 +156,16 @@ button{font:inherit;color:inherit}
 .plan .room{cursor:pointer;transition:filter .2s}
 .plan .room:hover{filter:drop-shadow(0 8px 16px rgba(214,140,175,.26))}
 .plan .room:hover .wall{stroke:#f7bcd8}
-.plan .wall{stroke:#ecd9f3;stroke-width:2;transition:stroke .2s}
+.plan .wall{stroke:#e9cde3;stroke-width:2.5;transition:stroke .2s;filter:drop-shadow(0 3px 6px rgba(190,130,170,.10))}
+.plan .rtag text{font-family:'Jua';font-size:11.5px;fill:#a4698a}
+.plan .rug{fill:#f3dcee;opacity:.6}
+.plan .sofa{fill:#fff;stroke:#f0d6e7;stroke-width:1.6}
+.plan .sofa2{fill:#ffe6f1;stroke:#f6d3e4;stroke-width:1.2}
+.plan .shelf{fill:#fff;stroke:#e8d6f6;stroke-width:1.6}
+.plan .shelfline{stroke:#efe4fd;stroke-width:2}
+.plan .table{fill:#fff;stroke:#e6d6fa;stroke-width:2}
 .plan .win{fill:#eaf4ff;stroke:#fff;stroke-width:3}
+.plan .winwarm{fill:#fff3e2;stroke:#fff;stroke-width:3}
 .plan .wline{stroke:#fff;stroke-width:2.5;opacity:.95}
 .plan .rug{fill:#f6e4f4;opacity:.5}
 .plan .wallmark{font-size:8.5px;letter-spacing:.3em;fill:#cfadc0}
@@ -415,77 +423,82 @@ label.fl{display:block;font-size:10.5px;color:#a58e9b;font-weight:700;margin-bot
             <span class="sub">방을 누르면 부서 상세</span>
           </div>
           <div class="plan-wrap">
-            <svg class="plan" viewBox="0 0 660 700" role="img" aria-label="서연 스튜디오 사무실 평면도">
+            <svg class="plan" viewBox="0 0 660 650" role="img" aria-label="서연 스튜디오 사무실 평면도">
               <defs>
-                <linearGradient id="gCeo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7fc"/><stop offset="1" stop-color="#fbe6f2"/></linearGradient>
-                <linearGradient id="gStudy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf7ff"/><stop offset="1" stop-color="#efe7ff"/></linearGradient>
-                <linearGradient id="gLife" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff8fb"/><stop offset="1" stop-color="#ffe9f2"/></linearGradient>
-                <linearGradient id="gShop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7fa"/><stop offset="1" stop-color="#ffe6f1"/></linearGradient>
-                <linearGradient id="gMeet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8ff"/><stop offset="1" stop-color="#eee6ff"/></linearGradient>
+                <linearGradient id="gCeo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5fb"/><stop offset="1" stop-color="#f9dceb"/></linearGradient>
+                <linearGradient id="gStudy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9f5ff"/><stop offset="1" stop-color="#ebdfff"/></linearGradient>
+                <linearGradient id="gLife" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6fa"/><stop offset="1" stop-color="#fbdfee"/></linearGradient>
+                <linearGradient id="gShop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5f9"/><stop offset="1" stop-color="#f9dbe9"/></linearGradient>
+                <linearGradient id="gMeet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9f7ff"/><stop offset="1" stop-color="#ebe1fc"/></linearGradient>
               </defs>
 
               <!-- 대표실 -->
               <g class="room" data-dept="ceo" role="button" tabindex="0" aria-label="대표실 상세">
-                <rect class="wall" x="20" y="18" width="620" height="214" rx="26" fill="url(#gCeo)"/>
-                <text class="wallmark" x="54" y="44">SEOYEON STUDIO</text>
-                <rect class="win" x="252" y="34" width="156" height="54" rx="12"/>
-                <line class="wline" x1="330" y1="36" x2="330" y2="86"/>
-                <line class="wline" x1="254" y1="60" x2="406" y2="60"/>
-                <text class="deco" x="586" y="52">🌸</text>
-                <ellipse class="rug" cx="330" cy="182" rx="238" ry="28"/>
-                <text class="deco" x="58" y="160">🪴</text>
-                <text class="deco" x="596" y="140">📚</text>
-                <text class="deco" x="596" y="172">🗂️</text>
+                <rect class="wall" x="20" y="18" width="620" height="196" rx="26" fill="url(#gCeo)"/>
+                <rect class="win" x="250" y="34" width="160" height="52" rx="12"/>
+                <line class="wline" x1="330" y1="36" x2="330" y2="84"/>
+                <line class="wline" x1="252" y1="60" x2="408" y2="60"/>
+                <text class="deco" x="596" y="50">🌸</text>
+                <text class="deco" x="594" y="118">📚</text>
+                <text class="deco" x="594" y="150">🗂️</text>
+                <rect class="sofa" x="40" y="118" width="98" height="32" rx="14"/>
+                <rect class="sofa2" x="48" y="124" width="38" height="20" rx="8"/>
+                <rect class="sofa2" x="92" y="124" width="38" height="20" rx="8"/>
+                <text class="deco" x="40" y="190" font-size="20">🪴</text>
+                <ellipse class="rug" cx="330" cy="180" rx="250" ry="24"/>
                 <g class="seat-layer" data-dept="ceo"></g>
-                <text class="rlabel" x="330" y="216" text-anchor="middle">대표실</text>
+                <g class="rtag"><rect x="34" y="30" width="62" height="22" rx="11" fill="#fff" opacity=".92"/><text x="65" y="45" text-anchor="middle">대표실</text></g>
               </g>
 
               <!-- 학업·연구팀 -->
               <g class="room" data-dept="study" role="button" tabindex="0" aria-label="학업·연구팀 상세">
-                <rect class="wall" x="20" y="246" width="300" height="196" rx="22" fill="url(#gStudy)"/>
-                <rect x="46" y="262" width="86" height="40" rx="6" fill="#fff" stroke="#e9ddf9" stroke-width="1.6"/>
-                <line x1="46" y1="276" x2="132" y2="276" stroke="#efe4fd" stroke-width="2"/>
-                <line x1="46" y1="289" x2="132" y2="289" stroke="#efe4fd" stroke-width="2"/>
-                <text class="deco" x="278" y="286">🪴</text>
-                <text class="deco" x="44" y="322">📖</text>
+                <rect class="wall" x="20" y="238" width="300" height="182" rx="22" fill="url(#gStudy)"/>
+                <rect class="shelf" x="206" y="252" width="92" height="36" rx="6"/>
+                <line class="shelfline" x1="208" y1="266" x2="296" y2="266"/>
+                <line class="shelfline" x1="208" y1="277" x2="296" y2="277"/>
+                <text class="deco" x="44" y="292">📖</text>
+                <text class="deco" x="286" y="288">🪴</text>
+                <ellipse class="rug" cx="170" cy="352" rx="112" ry="20"/>
                 <g class="seat-layer" data-dept="study"></g>
-                <text class="rlabel" x="170" y="428" text-anchor="middle">학업·연구팀</text>
+                <g class="rtag"><rect x="34" y="250" width="88" height="22" rx="11" fill="#fff" opacity=".92"/><text x="78" y="265" text-anchor="middle">학업·연구팀</text></g>
               </g>
 
               <!-- 혜택·생활팀 -->
               <g class="room" data-dept="life" role="button" tabindex="0" aria-label="혜택·생활팀 상세">
-                <rect class="wall" x="336" y="246" width="304" height="196" rx="22" fill="url(#gLife)"/>
-                <text class="deco" x="366" y="292">🎁</text>
-                <text class="deco" x="398" y="292">🛒</text>
-                <text class="deco" x="604" y="286">🪴</text>
-                <text class="note" x="366" y="318">오늘 챙길 혜택이 쌓여 있어요</text>
+                <rect class="wall" x="336" y="238" width="304" height="182" rx="22" fill="url(#gLife)"/>
+                <text class="deco" x="372" y="298">🎁</text>
+                <text class="deco" x="404" y="298">🛒</text>
+                <text class="note" x="372" y="320">오늘 챙길 혜택이 쌓여 있어요</text>
+                <text class="deco" x="606" y="288">🪴</text>
+                <ellipse class="rug" cx="488" cy="352" rx="112" ry="20"/>
                 <g class="seat-layer" data-dept="life"></g>
-                <text class="rlabel" x="488" y="428" text-anchor="middle">혜택·생활팀</text>
+                <g class="rtag"><rect x="350" y="250" width="88" height="22" rx="11" fill="#fff" opacity=".92"/><text x="394" y="265" text-anchor="middle">혜택·생활팀</text></g>
               </g>
 
               <!-- 콘텐츠·쇼핑팀 -->
               <g class="room" data-dept="shop" role="button" tabindex="0" aria-label="콘텐츠·쇼핑팀 상세">
-                <rect class="wall" x="20" y="458" width="300" height="224" rx="22" fill="url(#gShop)"/>
-                <text class="deco" x="262" y="502">🛍️</text>
-                <text class="deco" x="46" y="500">🎀</text>
-                <text class="deco" x="286" y="560">🪴</text>
+                <rect class="wall" x="20" y="448" width="300" height="184" rx="22" fill="url(#gShop)"/>
+                <text class="deco" x="262" y="498">🛍️</text>
+                <text class="deco" x="44" y="496">🎀</text>
+                <text class="deco" x="286" y="566">🪴</text>
+                <ellipse class="rug" cx="170" cy="566" rx="112" ry="20"/>
                 <g class="seat-layer" data-dept="shop"></g>
-                <text class="rlabel" x="170" y="668" text-anchor="middle">콘텐츠·쇼핑팀</text>
+                <g class="rtag"><rect x="34" y="460" width="104" height="22" rx="11" fill="#fff" opacity=".92"/><text x="86" y="475" text-anchor="middle">콘텐츠·쇼핑팀</text></g>
               </g>
 
               <!-- 회의실 -->
               <g class="room" data-dept="meet" role="button" tabindex="0" aria-label="회의실 상세">
-                <rect class="wall" x="336" y="458" width="304" height="224" rx="22" fill="url(#gMeet)"/>
-                <ellipse class="rug" cx="488" cy="586" rx="104" ry="60"/>
-                <ellipse cx="488" cy="586" rx="58" ry="34" fill="#fff" stroke="#e8dcfb" stroke-width="2"/>
-                <text class="deco" x="470" y="592">☕</text>
-                <text class="deco" x="500" y="586">📋</text>
-                <circle cx="424" cy="586" r="12" fill="#fff" stroke="#e8dcfb" stroke-width="2"/>
-                <circle cx="552" cy="586" r="12" fill="#fff" stroke="#e8dcfb" stroke-width="2"/>
-                <circle cx="488" cy="538" r="11" fill="#fff" stroke="#e8dcfb" stroke-width="2"/>
-                <text class="deco" x="596" y="644">🪴</text>
-                <text class="note" x="488" y="632" text-anchor="middle">다 같이 모이는 방</text>
-                <text class="rlabel" x="488" y="668" text-anchor="middle">회의실</text>
+                <rect class="wall" x="336" y="448" width="304" height="184" rx="22" fill="url(#gMeet)"/>
+                <ellipse class="rug" cx="488" cy="562" rx="106" ry="50"/>
+                <ellipse class="table" cx="488" cy="558" rx="58" ry="32"/>
+                <text class="deco" x="468" y="564">☕</text>
+                <text class="deco" x="498" y="558">📋</text>
+                <circle cx="424" cy="558" r="12" fill="#fff" stroke="#e6d6fa" stroke-width="2"/>
+                <circle cx="552" cy="558" r="12" fill="#fff" stroke="#e6d6fa" stroke-width="2"/>
+                <circle cx="488" cy="510" r="11" fill="#fff" stroke="#e6d6fa" stroke-width="2"/>
+                <text class="deco" x="596" y="602">🪴</text>
+                <text class="note" x="470" y="612" text-anchor="middle">다 같이 모이는 방</text>
+                <g class="rtag"><rect x="350" y="460" width="62" height="22" rx="11" fill="#fff" opacity=".92"/><text x="381" y="475" text-anchor="middle">회의실</text></g>
               </g>
             </svg>
           </div>
@@ -716,10 +729,10 @@ const COLS = [
 ];
 /* 방마다 책상 좌표 (viewBox 660x700) */
 const SEATS = {
-  ceo:  [{x:248,y:138,s:1.18},{x:474,y:144,s:1}],
-  study:[{x:112,y:348,s:1},{x:226,y:352,s:1}],
-  life: [{x:452,y:348,s:1},{x:566,y:352,s:1}],
-  shop: [{x:112,y:604,s:1},{x:226,y:608,s:1}],
+  ceo:  [{x:248,y:118,s:1.2},{x:476,y:126,s:1.05}],
+  study:[{x:112,y:334,s:1.05},{x:226,y:338,s:1.05}],
+  life: [{x:452,y:334,s:1.05},{x:566,y:338,s:1.05}],
+  shop: [{x:112,y:544,s:1.05},{x:226,y:548,s:1.05}],
   meet: []
 };
 
@@ -818,14 +831,16 @@ function relTime(ts){
 function fmtDue(due){
   const d = new Date(due); if(isNaN(d)) return '';
   const t = d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});
-  return (d.getMonth()+1)+'/'+d.getDate()+' '+(t==='23:59'?'':t);
+  return (d.getMonth()+1)+'/'+d.getDate()+' '+t;
 }
 function dday(due){
-  const t = new Date(due).getTime(); if(isNaN(t)) return null;
-  const diff = t - Date.now();
-  const day = Math.ceil(diff/86400000);
-  if(diff < 0) return {label:'마감 지남', cls:'urgent'};
-  if(day <= 1) return {label: day === 0 ? 'D-DAY' : 'D-1', cls:'urgent'};
+  const t = new Date(due); if(isNaN(t)) return null;
+  const now = new Date();
+  const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const b = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+  const day = Math.round((b - a) / 86400000);
+  if(day < 0) return {label:'마감 지남', cls:'urgent'};
+  if(day === 0) return {label:'D-DAY', cls:'urgent'};
   if(day <= 3) return {label:'D-'+day, cls:'urgent'};
   if(day <= 14) return {label:'D-'+day, cls:'soon'};
   return {label:'D-'+day, cls:'normal'};
@@ -1023,14 +1038,16 @@ function renderPlan(d){
     const dept = layer.dataset.dept;
     const seats = SEATS[dept] || [];
     const people = roomPeople(d, dept);
+    if(!seats.length){ layer.innerHTML = ''; return; }
+    if(!people.length){
+      layer.innerHTML = `<text x="${seats[0].x}" y="${seats[0].y + 48}" text-anchor="middle" class="note">아직 빈 자리예요</text>`;
+      return;
+    }
     layer.innerHTML = people.slice(0, seats.length).map((id,i) => {
       const s = seats[i], r = roleOf(d,id);
       const nm = id === 'ceo' ? '장서연 대표' : (dept === 'life' && id === 'jarvis' ? '자비스 · 겸임' : r.name);
       return seatSVG(s.x, s.y, s.s || 1, r.emoji, nm, accentOf(id));
     }).join('');
-    if(!people.length){
-      layer.innerHTML = `<text x="${(SEATS[dept]||[{x:170}])[0].x}" y="352" text-anchor="middle" class="note">아직 빈 자리예요</text>`;
-    }
   });
 }
 
@@ -1079,9 +1096,9 @@ function renderDeptList(d){
     const names = people.map(id => id === 'ceo' ? '장서연' : roleOf(d,id).name);
     const tasks = entries(d.tasks).filter(t => deptOfTask(d,t.id) === dp.id);
     const doing = tasks.filter(t => t.col !== 'done').length;
-    const sub = names.length
-      ? names.join(' · ') + (doing ? ' · 할 일 ' + doing + '건' : ' · 할 일 없음')
-      : dp.note;
+    const sub = dp.id === 'ceo'
+      ? '장서연 대표 + 비서 자비스'
+      : (names.length ? names.join(' · ') + (doing ? ' · 할 일 ' + doing + '건' : ' · 할 일 없음') : dp.note);
     return `
     <div class="dept-row" data-open-dept="${dp.id}">
       <span class="ic" aria-hidden="true">${dp.icon}</span>
